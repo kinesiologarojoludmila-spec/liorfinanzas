@@ -1,12 +1,35 @@
+/* Estilos globales y variables de identidad - Lior Finanzas */
+:root {
+  --bg-crema: #FAF8F5;
+  --bg-arena: #F2EDE4;
+  --border-beige: #E5DDD0;
+  --text-carbon: #2C2A29;
+  --text-piedra: #8C857B;
+}
+
+* {
+  box-sizing: border-box;
+}
+
 body {
-  background-color: #FAF8F5;
-  color: #2C2A29;
+  background-color: var(--bg-crema);
+  color: var(--text-carbon);
   font-family: 'Montserrat', sans-serif;
-  padding-bottom: 90px;
+  margin: 0;
+  padding-bottom: 92px; /* Espacio para que la barra inferior no tape contenido */
+  -webkit-tap-highlight-color: transparent;
 }
 
 .card-editorial {
   background-color: #FFFFFF;
-  border: 1px solid #E5DDD0;
+  border: 1px solid var(--border-beige);
   box-shadow: 0 4px 20px -4px rgba(44, 42, 41, 0.04);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* Adaptación responsive para pantallas móviles muy pequeñas */
+@media (max-width: 380px) {
+  .grid-cols-2 {
+    grid-template-columns: 1fr;
+  }
 }
