@@ -1,0 +1,121 @@
+import { createContext, useContext, useState, useEffect } from 'react';
+import { fetchTareasIniciales, fetchCotizacionDolar } from '../services/api';
+
+const AppContext = createContext();
+
+export function AppProvider({ children }) {
+  // 1. Estados de carga y error (requisito obligatorio de la consigna)
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  // 2. Estados de datos (Tareas desde API + Dólar desde API + Finanzas locales)
+  const [tareas, setTareas] = useState([]);
+  const [dolar, setDolar] = useState(null);
+  const [movimientos, setMovimientos] = useState([
+    { id: 1, tipo: 'income', monto: 450000, motivo: 'Honorarios Consultorio', categoria: 'Consultorio', estado: 'paid', fecha: '2026-12-05' },
+    { id: 2, tipo: 'expense', monto: 120000, motivo: 'Expensas y Servicios', categoria: 'Hogar', estado: 'paid', fecha: '2026-12-08' },
+    { id: 3, tipo: 'expense', monto: 85000, motivo: 'Resumen Tarjeta Visa', categoria: 'Departamento', estado: 'pending', fecha: '2026-12-15' },
+  ]);
+
+  // 3. Efecto que se ejecuta UNA vez al abrir la app para consumir las APIs
+  useEffect(() => {
+    async function cargarDatos() {
+      try {
+        setLoading(true);
+        setError(null);
+        const [tareasData, dolarData] = await Promise.all([
+          fetchTareasIniciales(),
+          fetchCotizacionDolar(),
+        ]);
+        setTareas(tareasData);
+        setDolar(dolarData);
+      } catch (err) {
+        setError(err.message || 'Ocurrió un error al conectar con las APIs');
+      } finally {
+        setLoading(false);
+      }
+    }
+    cargarDatos();
+  }, []);
+
+  // ================= CRUD DE TAREAS =================
+  const agregarTarea = (titulo, categoria = 'General') => {
+    const nueva = {
+      id: Date.now(),
+      titulo,
+      completada: false,
+      categoria,
+    };
+    setTareas([nueva, ...tareas]);
+  };
+
+  const editarTarea = (id, nuevoTitulo, nuevaCategoria) => {
+    setTareas(
+      tareas.map((t) =>
+        t.id === id ? { ...t, titulo: nuevoTitulo, categoria: nuevaCategoria } : t
+      )
+    );
+  };
+
+  const toggleTarea = (id) => {
+    setTareas(
+      tareas.map((t) =>
+        t.id === id ? { ...t, completada: !t.completada } : t
+      )
+    );
+  };
+
+  const eliminarTarea = (id) => {
+    setTareas(tareas.filter((t) => t.id !== id));
+  };
+
+  // ================= CRUD DE MOVIMIENTOS FINANCIEROS =================
+  const agregarMovimiento = (nuevoMov) => {
+    setMovimientos([{ ...nuevoMov, id: Date.now() }, ...movimientos]);
+  };
+
+  const editarMovimiento = (id, movActualizado) => {
+    setMovimientos(
+      movimientos.map((m) => (m.id === id ? { ...movActualizado, id } : m))
+    );
+  };
+
+  const toggleEstadoMovimiento = (id) => {
+    setMovimientos(
+      movimientos.map((m) =>
+        m.id === id ? { ...m, estado: m.estado === 'paid' ? 'pending' : 'paid' } : m
+      )
+    );
+  };
+
+  const eliminarMovimiento = (id) => {
+    setMovimientos(movimientos.filter((m) => m.id !== id));
+  };
+
+  return (
+    <AppContext.Provider
+      value={{
+        loading,
+        error,
+        dolar,
+        tareas,
+        agregarTarea,
+        editarTarea,
+        toggleTarea,
+        eliminarTarea,
+        movimientos,
+        agregarMovimiento,
+        editarMovimiento,
+        toggleEstadoMovimiento,
+        eliminarMovimiento,
+      }}
+    >
+      {children}
+    </AppContext.Provider>
+  );
+}
+
+// Hook personalizado para consumir el contexto fácilmente en cualquier página
+export function useApp() {
+  return useContext(AppContext);
+}
