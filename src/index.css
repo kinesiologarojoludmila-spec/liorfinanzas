@@ -1,0 +1,12 @@
+body {
+  background-color: #FAF8F5;
+  color: #2C2A29;
+  font-family: 'Montserrat', sans-serif;
+  padding-bottom: 90px;
+}
+
+.card-editorial {
+  background-color: #FFFFFF;
+  border: 1px solid #E5DDD0;
+  box-shadow: 0 4px 20px -4px rgba(44, 42, 41, 0.04);
+}

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GeFI · Gestión Financiera y Tareas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: { sans: ['Montserrat', 'sans-serif'] },
+            colors: {
+              crema: '#FAF8F5',
+              arena: '#F2EDE4',
+              beige: '#E5DDD0',
+              piedra: '#8C857B',
+              carbon: '#2C2A29',
+              oro: { light: '#F8F1E3', DEFAULT: '#B89456', dark: '#8E6F39' },
+              menta: { light: '#E3F1EC', DEFAULT: '#4E8D7C', dark: '#3A6B5E' },
+              terracota: { light: '#F9E8E4', DEFAULT: '#C86D5B', dark: '#A35242' },
+              ambar: { light: '#FDF3E1', DEFAULT: '#C9933B' },
+              dolar: { light: '#E6F2EB', DEFAULT: '#2E7D5B', dark: '#1E563E' }
+            }
+          }
+        }
+      }
+    </script>
+  </head>
+  <body class="bg-crema text-carbon antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
