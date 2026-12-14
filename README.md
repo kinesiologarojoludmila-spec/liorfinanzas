@@ -1,16 +1,28 @@
-# React + Vite
+# Lior Finanzas · Gestión Integral de Tareas y Finanzas
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicación web dinámica (SPA) desarrollada como trabajo práctico final para el curso de Desarrollo Web con React (UTN). Permite gestionar finanzas personales/profesionales y organizar tareas o compromisos mediante operaciones CRUD completas, consumiendo APIs públicas gratuitas.
 
-Currently, two official plugins are available:
+## Funcionalidades Principales
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Informe Consolidado (`/`):** Visualización en tiempo real del Balance Neto, ingresos cobrados, egresos pagados, compromisos pendientes y cotización actualizada del Dólar Blue mediante API externa.
+- **Gestión de Finanzas (`/movimientos`):** Operaciones CRUD (Crear, Leer, Editar y Eliminar) para ingresos y egresos por categoría, con filtros dinámicos y cambio rápido de estado (`Cobrado`/`Pagado` ↔ `Pendiente`).
+- **Gestión de Tareas (`/tareas`):** Consumo inicial de tareas desde una API pública y gestión CRUD completa (agregar nuevas tareas, editarlas, marcarlas como completadas y eliminarlas).
+- **Formulario de Contacto (`/contacto`):** Formulario con validaciones en tiempo real y envío real de correos electrónicos integrado con Web3Forms, con feedback visual de carga, éxito y error.
 
-## React Compiler
+## Tecnologías Utilizadas
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **React 18** & **Vite**
+- **JavaScript (ES6+)**
+- **React Router DOM** (navegación SPA entre vistas)
+- **Context API & Hooks** (`useState`, `useEffect`, `useContext`) para gestión de estado global
+- **Fetch API** para consumo de servicios externos:
+  - [DummyJSON Todos API](https://dummyjson.com/todos)
+  - [DolarApi](https://dolarapi.com/)
+  - [Web3Forms](https://web3forms.com/)
+- **CSS3 & Tailwind CSS** (diseño responsive Mobile-First)
 
-## Expanding the ESLint configuration
+## Instrucciones para Ejecutar Localmente
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+1. Clonar este repositorio:
+   ```bash
+   git clone [https://github.com/TU_USUARIO/TU_REPOSITORIO.git](https://github.com/kinesiologarojoludmila-spec)
