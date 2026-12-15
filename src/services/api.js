@@ -6,7 +6,6 @@ export async function fetchTareasIniciales() {
     throw new Error('No se pudieron cargar las tareas desde la API');
   }
   const data = await response.json();
-  // Adaptamos los datos de la API a un formato limpio en español para nuestra app
   return data.todos.map((item) => ({
     id: item.id,
     titulo: item.todo,
@@ -15,10 +14,20 @@ export async function fetchTareasIniciales() {
   }));
 }
 
-export async function fetchCotizacionDolar() {
-  const response = await fetch('https://dolarapi.com/v1/dolares/blue');
-  if (!response.ok) {
-    throw new Error('Error al obtener la cotización del dólar');
+export async function fetchCotizacionesDolar() {
+  const [resBlue, resOficial] = await Promise.all([
+    fetch('https://dolarapi.com/v1/dolares/blue'),
+    fetch('https://dolarapi.com/v1/dolares/oficial'),
+  ]);
+
+  if (!resBlue.ok || !resOficial.ok) {
+    throw new Error('Error al obtener las cotizaciones del dólar');
   }
-  return await response.json(); // Devuelve { compra, venta, fechaActualizacion, ... }
+
+  const [blue, oficial] = await Promise.all([
+    resBlue.json(),
+    resOficial.json(),
+  ]);
+
+  return { blue, oficial };
 }

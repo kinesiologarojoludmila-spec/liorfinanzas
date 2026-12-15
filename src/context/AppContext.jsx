@@ -1,5 +1,5 @@
 import { createContext, useContext, useState, useEffect } from 'react';
-import { fetchTareasIniciales, fetchCotizacionDolar } from '../services/api';
+import { fetchTareasIniciales, fetchCotizacionesDolar } from '../services/api';
 
 const AppContext = createContext();
 
@@ -18,17 +18,17 @@ export function AppProvider({ children }) {
   ]);
 
   // 3. Efecto que se ejecuta UNA vez al abrir la app para consumir las APIs
-  useEffect(() => {
+ useEffect(() => {
     async function cargarDatos() {
       try {
         setLoading(true);
         setError(null);
-        const [tareasData, dolarData] = await Promise.all([
+        const [tareasData, dolaresData] = await Promise.all([
           fetchTareasIniciales(),
-          fetchCotizacionDolar(),
+          fetchCotizacionesDolar(),
         ]);
         setTareas(tareasData);
-        setDolar(dolarData);
+        setDolar(dolaresData); // Ahora guarda { blue: {...}, oficial: {...} }
       } catch (err) {
         setError(err.message || 'Ocurrió un error al conectar con las APIs');
       } finally {
