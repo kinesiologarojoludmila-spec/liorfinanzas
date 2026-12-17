@@ -92,7 +92,7 @@ export function InformePage() {
         </div>
       </section>
 
-  {/* Tarjetas de Cotización desde API pública */}
+      {/* Tarjetas de Cotización desde API pública */}
       {dolar && (
         <section className="grid grid-cols-2 gap-3">
           {/* Dólar Oficial */}
@@ -127,4 +127,7 @@ export function InformePage() {
             </span>
           </div>
         </section>
-      )}   
+      )}
+    </div>
+  );
+}
