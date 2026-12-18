@@ -2,7 +2,7 @@ import { NavLink } from 'react-router-dom';
 
 const NAV_ITEMS = [
   { to: '/', label: 'Informe', icon: '📊', end: true },
-  { to: '/movimientos', label: 'Finanzas', icon: '💸' },
+  { to: '/movimientos', label: 'Movimientos', icon: '💸' },
   { to: '/inversiones', label: 'Inversiones', icon: '📈' },
   { to: '/tareas', label: 'Tareas', icon: '✅' },
   { to: '/contacto', label: 'Contacto', icon: '✉️' },
