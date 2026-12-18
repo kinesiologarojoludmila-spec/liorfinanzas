@@ -18,7 +18,7 @@ export function AppProvider({ children }) {
   ]);
 
   // 3. Efecto que se ejecuta UNA vez al abrir la app para consumir las APIs
- useEffect(() => {
+  useEffect(() => {
     async function cargarDatos() {
       try {
         setLoading(true);
@@ -117,6 +117,96 @@ export function AppProvider({ children }) {
     }
   };
 
+  const comprarDolares = ({
+    montoPesos,
+    cotizacionCompra,
+    nota = '',
+    fecha = new Date().toISOString().slice(0, 10),
+    origenBalance = true,
+  }) => {
+    const pesos = Number(montoPesos);
+    const tc = Number(cotizacionCompra);
+    if (Number.isNaN(pesos) || pesos <= 0 || Number.isNaN(tc) || tc <= 0) return;
+
+    const cantidadUsd = Number((pesos / tc).toFixed(4));
+
+    setInversiones((prev) => [
+      {
+        id: Date.now(),
+        tipo: 'dolar',
+        operacion: 'compra',
+        monto: pesos,
+        cantidadUsd,
+        cotizacion: tc,
+        moneda: 'USD',
+        nota: nota || `Compra USD @ $${tc}`,
+        fecha,
+        origenBalance: Boolean(origenBalance),
+      },
+      ...prev,
+    ]);
+
+    if (origenBalance) {
+      setMovimientos((prev) => [
+        {
+          id: Date.now() + 1,
+          tipo: 'expense',
+          monto: pesos,
+          motivo: nota || `Compra USD (${cantidadUsd} @ $${tc})`,
+          categoria: 'Inversiones',
+          estado: 'paid',
+          fecha,
+        },
+        ...prev,
+      ]);
+    }
+  };
+
+  const venderDolares = ({
+    cantidadUsd,
+    cotizacionVenta,
+    nota = '',
+    fecha = new Date().toISOString().slice(0, 10),
+    acreditarEnBalance = true,
+  }) => {
+    const usd = Number(cantidadUsd);
+    const tcVenta = Number(cotizacionVenta);
+    if (Number.isNaN(usd) || usd <= 0 || Number.isNaN(tcVenta) || tcVenta <= 0) return;
+
+    const pesosRecibidos = Math.round(usd * tcVenta);
+
+    setInversiones((prev) => [
+      {
+        id: Date.now(),
+        tipo: 'dolar',
+        operacion: 'venta',
+        monto: pesosRecibidos,
+        cantidadUsd: -usd,
+        cotizacion: tcVenta,
+        moneda: 'USD',
+        nota: nota || `Venta USD @ $${tcVenta}`,
+        fecha,
+        origenBalance: Boolean(acreditarEnBalance),
+      },
+      ...prev,
+    ]);
+
+    if (acreditarEnBalance) {
+      setMovimientos((prev) => [
+        {
+          id: Date.now() + 1,
+          tipo: 'income',
+          monto: pesosRecibidos,
+          motivo: nota || `Venta USD (${usd} @ $${tcVenta})`,
+          categoria: 'Inversiones',
+          estado: 'paid',
+          fecha,
+        },
+        ...prev,
+      ]);
+    }
+  };
+
   const eliminarInversion = (id) => {
     setInversiones((prev) => prev.filter((inv) => inv.id !== id));
   };
@@ -197,6 +287,8 @@ export function AppProvider({ children }) {
         eliminarCategoria,
         inversiones,
         transferirDesdeBalance,
+        comprarDolares,
+        venderDolares,
         eliminarInversion,
       }}
     >
