@@ -3,12 +3,13 @@ import { useApp } from '../context/AppContext';
 
 export function MovimientosPage() {
   const {
-    movimientos,
-    agregarMovimiento,
-    editarMovimiento,
-    toggleEstadoMovimiento,
-    eliminarMovimiento,
-  } = useApp();
+  movimientos,
+  categoriasGasto,
+  agregarMovimiento,
+  editarMovimiento,
+  toggleEstadoMovimiento,
+  eliminarMovimiento,
+} = useApp();
 
   // Estados del formulario
   const [tipo, setTipo] = useState('income');
@@ -125,15 +126,16 @@ export function MovimientosPage() {
 
         <div className="grid grid-cols-2 gap-2.5">
           <select
-            value={categoria}
-            onChange={(e) => setCategoria(e.target.value)}
-            className="bg-crema border border-beige rounded-xl px-3 py-2.5 text-xs font-bold text-carbon"
+          value={categoria}
+          onChange={(e) => setCategoria(e.target.value)}
+          className="bg-crema border border-beige rounded-xl px-3 py-2.5 text-xs font-bold text-carbon"
           >
-            <option value="Consultorio">🩺 Consultorio</option>
-            <option value="Hogar">🏡 Hogar</option>
-            <option value="Departamento">🏢 Departamento</option>
-            <option value="Emprendimiento">✨ Emprendimiento</option>
-          </select>
+          {categoriasGasto.map((cat) => (
+          <option key={cat} value={cat}>
+          {cat}
+          </option>
+          ))}
+        </select>
 
           <input
             type="number"

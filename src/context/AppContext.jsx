@@ -38,6 +38,89 @@ export function AppProvider({ children }) {
     cargarDatos();
   }, []);
 
+  // Categorías derivadas de tus movimientos iniciales + General
+  const [categoriasGasto, setCategoriasGasto] = useState([
+    'Consultorio',
+    'Hogar',
+    'Departamento',
+    'General',
+  ]);
+  const [inversiones, setInversiones] = useState([]);
+
+  // ================= CRUD DE CATEGORÍAS DE GASTO =================
+  const agregarCategoria = (nombre) => {
+    const limpia = nombre.trim();
+    if (!limpia) return;
+    setCategoriasGasto((prev) => (prev.includes(limpia) ? prev : [...prev, limpia]));
+  };
+
+  const editarCategoria = (nombreAnterior, nombreNuevo) => {
+    const limpia = nombreNuevo.trim();
+    if (!limpia || limpia === nombreAnterior) return;
+
+    setCategoriasGasto((prev) =>
+      prev.map((cat) => (cat === nombreAnterior ? limpia : cat))
+    );
+    setMovimientos((prev) =>
+      prev.map((m) =>
+        m.categoria === nombreAnterior ? { ...m, categoria: limpia } : m
+      )
+    );
+  };
+
+  const eliminarCategoria = (nombre) => {
+    setCategoriasGasto((prev) => prev.filter((cat) => cat !== nombre));
+    setMovimientos((prev) =>
+      prev.map((m) =>
+        m.categoria === nombre ? { ...m, categoria: 'General' } : m
+      )
+    );
+  };
+
+  // ================= INVERSIONES Y AHORROS =================
+  const transferirDesdeBalance = ({
+    tipo,
+    monto,
+    moneda = 'ARS',
+    nota = '',
+    fecha = new Date().toISOString().slice(0, 10),
+    origenBalance = true,
+  }) => {
+    const montoNum = Number(monto);
+    if (!tipo || Number.isNaN(montoNum) || montoNum <= 0) return;
+
+    const nuevaInversion = {
+      id: Date.now(),
+      tipo,
+      monto: montoNum,
+      moneda,
+      nota,
+      fecha,
+      origenBalance: Boolean(origenBalance),
+    };
+
+    setInversiones((prev) => [nuevaInversion, ...prev]);
+
+    if (origenBalance) {
+      setMovimientos((prev) => [
+        {
+          id: Date.now() + 1,
+          tipo: 'expense',
+          monto: montoNum,
+          motivo: nota || `Inversión (${tipo})`,
+          categoria: 'Inversiones',
+          estado: 'paid',
+          fecha,
+        },
+        ...prev,
+      ]);
+    }
+  };
+
+  const eliminarInversion = (id) => {
+    setInversiones((prev) => prev.filter((inv) => inv.id !== id));
+  };
+
   // ================= CRUD DE TAREAS =================
   const agregarTarea = (titulo, categoria = 'General') => {
     const nueva = {
@@ -108,6 +191,13 @@ export function AppProvider({ children }) {
         editarMovimiento,
         toggleEstadoMovimiento,
         eliminarMovimiento,
+        categoriasGasto,
+        agregarCategoria,
+        editarCategoria,
+        eliminarCategoria,
+        inversiones,
+        transferirDesdeBalance,
+        eliminarInversion,
       }}
     >
       {children}

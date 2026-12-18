@@ -5,6 +5,7 @@ import { Navbar } from './components/Navbar';
 import { InformePage } from './pages/InformePage';
 import { MovimientosPage } from './pages/MovimientosPage';
 import { TareasPage } from './pages/TareasPage';
+import { InversionesPage } from './pages/InversionesPage';
 import { ContactoPage } from './pages/ContactoPage';
 
 function App() {
@@ -18,6 +19,7 @@ function App() {
               <Route path="/" element={<InformePage />} />
               <Route path="/movimientos" element={<MovimientosPage />} />
               <Route path="/tareas" element={<TareasPage />} />
+              <Route path="/inversiones" element={<InversionesPage />} />
               <Route path="/contacto" element={<ContactoPage />} />
             </Routes>
           </main>

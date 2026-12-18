@@ -17,7 +17,7 @@ export function Header() {
         </div>
 
         <span className="text-[11px] font-bold bg-arena text-carbon px-3 py-1.5 rounded-full border border-beige">
-          UTN · React App
+          Controlá. Organizá. Crecé.
         </span>
       </div>
     </header>
