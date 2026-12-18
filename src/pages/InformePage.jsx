@@ -210,39 +210,43 @@ export function InformePage() {
       </section>
 
       {/* Tarjetas de Cotización desde API pública */}
-      {dolar && (
+      {(dolar?.oficial || dolar?.blue) && (
         <section className="grid grid-cols-2 gap-3">
           {/* Dólar Oficial */}
-          <div className="card-editorial rounded-2xl p-4 bg-arena/60 border-beige">
-            <div className="flex items-center justify-between mb-1">
-              <span className="text-[10px] font-bold text-carbon uppercase tracking-wider">
-                🏦 Dólar Oficial
+          {dolar?.oficial && (
+            <div className="card-editorial rounded-2xl p-4 bg-arena/60 border-beige">
+              <div className="flex items-center justify-between mb-1">
+                <span className="text-[10px] font-bold text-carbon uppercase tracking-wider">
+                  🏦 Dólar Oficial
+                </span>
+                <span className="w-2 h-2 rounded-full bg-menta"></span>
+              </div>
+              <div className="text-base font-bold text-carbon">
+                ${dolar.oficial.venta ?? '--'}
+              </div>
+              <span className="text-[10px] text-piedra block mt-0.5">
+                Compra: ${dolar.oficial.compra ?? '--'}
               </span>
-              <span className="w-2 h-2 rounded-full bg-menta"></span>
             </div>
-            <div className="text-base font-bold text-carbon">
-              ${dolar.oficial.venta}
-            </div>
-            <span className="text-[10px] text-piedra block mt-0.5">
-              Compra: ${dolar.oficial.compra}
-            </span>
-          </div>
+          )}
 
           {/* Dólar Blue */}
-          <div className="card-editorial rounded-2xl p-4 bg-dolar-light/40 border-dolar/20">
-            <div className="flex items-center justify-between mb-1">
-              <span className="text-[10px] font-bold text-dolar-dark uppercase tracking-wider">
-                💵 Dólar Blue
+          {dolar?.blue && (
+            <div className="card-editorial rounded-2xl p-4 bg-dolar-light/40 border-dolar/20">
+              <div className="flex items-center justify-between mb-1">
+                <span className="text-[10px] font-bold text-dolar-dark uppercase tracking-wider">
+                  💵 Dólar Blue
+                </span>
+                <span className="w-2 h-2 rounded-full bg-dolar"></span>
+              </div>
+              <div className="text-base font-bold text-dolar-dark">
+                ${dolar.blue.venta ?? '--'}
+              </div>
+              <span className="text-[10px] text-piedra block mt-0.5">
+                Compra: ${dolar.blue.compra ?? '--'}
               </span>
-              <span className="w-2 h-2 rounded-full bg-dolar"></span>
             </div>
-            <div className="text-base font-bold text-dolar-dark">
-              ${dolar.blue.venta}
-            </div>
-            <span className="text-[10px] text-piedra block mt-0.5">
-              Compra: ${dolar.blue.compra}
-            </span>
-          </div>
+          )}
         </section>
       )}
     </div>

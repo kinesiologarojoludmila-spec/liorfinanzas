@@ -12,9 +12,8 @@ export function AppProvider({ children }) {
   const [tareas, setTareas] = useState([]);
   const [dolar, setDolar] = useState(null);
   const [movimientos, setMovimientos] = useState([
-    { id: 1, tipo: 'income', monto: 450000, motivo: 'Honorarios Consultorio', categoria: 'Consultorio', estado: 'paid', fecha: '2026-12-05' },
+    { id: 1, tipo: 'income', monto: 450000, motivo: 'Honorarios Consultorio', categoria: 'Trabajo', estado: 'paid', fecha: '2026-12-05' },
     { id: 2, tipo: 'expense', monto: 120000, motivo: 'Expensas y Servicios', categoria: 'Hogar', estado: 'paid', fecha: '2026-12-08' },
-    { id: 3, tipo: 'expense', monto: 85000, motivo: 'Resumen Tarjeta Visa', categoria: 'Departamento', estado: 'pending', fecha: '2026-12-15' },
   ]);
 
   // 3. Efecto que se ejecuta UNA vez al abrir la app para consumir las APIs
@@ -23,11 +22,11 @@ export function AppProvider({ children }) {
       try {
         setLoading(true);
         setError(null);
-        const [tareasData, dolaresData] = await Promise.all([
+        const [dolaresData] = await Promise.all([
           fetchTareasIniciales(),
           fetchCotizacionesDolar(),
         ]);
-        setTareas(tareasData);
+        setTareas([]);
         setDolar(dolaresData); // Ahora guarda { blue: {...}, oficial: {...} }
       } catch (err) {
         setError(err.message || 'Ocurrió un error al conectar con las APIs');
@@ -40,10 +39,12 @@ export function AppProvider({ children }) {
 
   // Categorías derivadas de tus movimientos iniciales + General
   const [categoriasGasto, setCategoriasGasto] = useState([
-    'Consultorio',
+    'Trabajo',
     'Hogar',
-    'Departamento',
-    'General',
+    'Personal',
+    'Finanzas',
+    'Salud y Bienestar',
+    'Proyectos y Emprendimientos',
   ]);
   const [inversiones, setInversiones] = useState([]);
 
@@ -211,6 +212,48 @@ export function AppProvider({ children }) {
     setInversiones((prev) => prev.filter((inv) => inv.id !== id));
   };
 
+  const [categoriasTarea, setCategoriasTarea] = useState([
+    'Trabajo',
+    'Hogar',
+    'Personal',
+    'Finanzas',
+    'Salud y Bienestar',
+    'Proyectos y Emprendimientos',
+    'General',
+  ]);
+
+  const agregarCategoriaTarea = (nombre) => {
+    const limpia = nombre.trim();
+    if (!limpia) return;
+    setCategoriasTarea((prev) => (prev.includes(limpia) ? prev : [...prev, limpia]));
+  };
+
+  const editarCategoriaTarea = (nombreAnterior, nombreNuevo) => {
+    const limpia = nombreNuevo.trim();
+    if (!limpia || limpia === nombreAnterior) return;
+
+    setCategoriasTarea((prev) =>
+      prev.map((cat) => (cat === nombreAnterior ? limpia : cat))
+    );
+    // Actualiza también las tareas que ya tenían esa categoría
+    setTareas((prev) =>
+      prev.map((t) =>
+        t.categoria === nombreAnterior ? { ...t, categoria: limpia } : t
+      )
+    );
+  };
+
+  const eliminarCategoriaTarea = (nombre) => {
+    if (nombre === 'General') return;
+    setCategoriasTarea((prev) => prev.filter((cat) => cat !== nombre));
+    // Pasa las tareas huérfanas a 'General'
+    setTareas((prev) =>
+      prev.map((t) =>
+        t.categoria === nombre ? { ...t, categoria: 'General' } : t
+      )
+    );
+  };
+
   // ================= CRUD DE TAREAS =================
   const agregarTarea = (titulo, categoria = 'General') => {
     const nueva = {
@@ -290,6 +333,10 @@ export function AppProvider({ children }) {
         comprarDolares,
         venderDolares,
         eliminarInversion,
+        categoriasTarea,
+        agregarCategoriaTarea,
+        editarCategoriaTarea,
+        eliminarCategoriaTarea,
       }}
     >
       {children}

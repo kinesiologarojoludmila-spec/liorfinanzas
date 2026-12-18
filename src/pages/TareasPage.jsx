@@ -3,14 +3,18 @@ import { useApp } from '../context/AppContext';
 
 export function TareasPage() {
   const {
-    loading,
-    error,
-    tareas,
-    agregarTarea,
-    editarTarea,
-    toggleTarea,
-    eliminarTarea,
-  } = useApp();
+  loading,
+  error,
+  tareas,
+  agregarTarea,
+  editarTarea,
+  toggleTarea,
+  eliminarTarea,
+  categoriasTarea = [],
+  agregarCategoriaTarea,
+  editarCategoriaTarea,
+  eliminarCategoriaTarea,
+} = useApp();
 
   const [titulo, setTitulo] = useState('');
   const [categoria, setCategoria] = useState('Finanzas');
@@ -93,14 +97,15 @@ export function TareasPage() {
 
         <div className="flex gap-2">
           <select
-            value={categoria}
-            onChange={(e) => setCategoria(e.target.value)}
-            className="bg-crema border border-beige rounded-xl px-3 py-2.5 text-xs font-bold text-carbon"
+        value={categoria}
+          onChange={(e) => setCategoria(e.target.value)}
+          className="bg-crema border border-beige rounded-xl px-3 py-2.5 text-xs font-bold text-carbon"
           >
-            <option value="Finanzas">💰 Finanzas</option>
-            <option value="Consultorio">🩺 Consultorio</option>
-            <option value="Hogar">🏡 Hogar</option>
-            <option value="General">📌 General</option>
+        {categoriasTarea.map((cat) => (
+          <option key={cat} value={cat}>
+          {cat}
+          </option>
+          ))}
           </select>
 
           <button
@@ -111,6 +116,71 @@ export function TareasPage() {
           </button>
         </div>
       </form>
+
+
+      {/* LISTA DE TAREAS */}
+      <section className="card-editorial rounded-3xl p-4 space-y-2.5">
+  <span className="text-xs font-bold uppercase tracking-wider text-carbon">
+    Categorías de Tareas
+  </span>
+
+  <form
+    onSubmit={(e) => {
+      e.preventDefault();
+      const input = e.currentTarget.elements.nuevaCatTarea;
+      if (!input.value.trim()) return;
+      agregarCategoriaTarea(input.value);
+      input.value = '';
+    }}
+    className="flex gap-2"
+  >
+    <input
+      name="nuevaCatTarea"
+      type="text"
+      placeholder="Nueva categoría..."
+      className="flex-1 bg-crema border border-beige rounded-xl px-3 py-2 text-xs text-carbon"
+    />
+    <button
+      type="submit"
+      className="bg-carbon text-crema text-xs font-bold px-3.5 py-2 rounded-xl"
+    >
+      Agregar
+    </button>
+  </form>
+
+  <div className="flex flex-wrap gap-1.5">
+    {categoriasTarea.map((cat) => (
+      <div
+        key={cat}
+        className="flex items-center gap-1 bg-arena px-2.5 py-1 rounded-full text-[11px] font-semibold text-carbon"
+      >
+        <span>{cat}</span>
+        <button
+          type="button"
+          onClick={() => {
+            const nuevo = window.prompt('Nuevo nombre:', cat);
+            if (nuevo) editarCategoriaTarea(cat, nuevo);
+          }}
+          className="text-[10px] hover:opacity-70"
+          title="Renombrar"
+        >
+          ✎
+        </button>
+        {cat !== 'General' && (
+          <button
+            type="button"
+            onClick={() => eliminarCategoriaTarea(cat)}
+            className="text-[10px] text-terracota-dark hover:opacity-70"
+            title="Eliminar"
+          >
+            ✕
+          </button>
+        )}
+      </div>
+    ))}
+  </div>
+</section>
+      
 
       {/* LISTA DE TAREAS */}
       <div className="space-y-2.5 pb-4">
